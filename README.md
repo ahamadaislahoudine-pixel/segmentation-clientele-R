@@ -1,22 +1,22 @@
-# Segmentation de clientèle : règles d'association et clustering 🛒
+# Segmentation de clientèle : règles d'association et clustering
 
-Analyse en **R** de **2 000 paniers** d'un magasin alimentaire (18 articles) et du profil des clients (âge, genre, revenus, situation familiale).
-Objectif : comprendre **quels produits sont achetés ensemble**, **qui achète quoi**, et découper la clientèle en **segments** exploitables pour le marketing.
+Analyse en R de 2 000 paniers d'un magasin alimentaire (18 articles) et du profil des clients (âge, genre, revenus, situation familiale).
+Objectif : comprendre quels produits sont achetés ensemble, qui achète quoi, et découper la clientèle en segments exploitables pour le marketing.
 
 ![Profil des segments](figures/04_profil_segments.png)
 
-## 🛠️ Méthodes
+## Méthodes
 
-- **Nettoyage** : détection de valeurs aberrantes non signalées (20 âges impossibles entre 266 et 991 ans, 30 genres codés « - ») ; classes d'âge et de revenus par **tertiles** (groupes de même taille).
-- **Itemsets fréquents et règles d'association** avec l'algorithme **Apriori** (`arules`) : support ≥ 10 % pour les itemsets ; support ≥ 5 %, confiance ≥ 30 % et **lift > 1** pour les règles.
+- **Nettoyage** : détection de valeurs aberrantes non signalées (20 âges impossibles entre 266 et 991 ans, 30 genres codés « - ») ; classes d'âge et de revenus par tertiles (groupes de même taille).
+- **Itemsets fréquents et règles d'association** avec l'algorithme Apriori (`arules`) : support ≥ 10 % pour les itemsets ; support ≥ 5 %, confiance ≥ 30 % et lift > 1 pour les règles.
 - **Règles par profil client** : règles de la forme *{profil} ⇒ {article}* pour le genre, l'âge et les revenus.
 - **Paniers à forte valeur** : articles dominants dans les 10 % de paniers les plus chers.
-- **Clustering** des clients sur leurs seuls achats : distance de **Jaccard** et algorithme **PAM** (k-médoïdes), nombre de segments choisi par la **silhouette**.
+- **Clustering** des clients sur leurs seuls achats : distance de Jaccard et algorithme PAM (k-médoïdes), nombre de segments choisi par la silhouette.
 - **Caractérisation** des segments par leurs articles phares et leur profil socio-démographique.
 
-## ✅ Résultats
+## Résultats
 
-**Associations de produits.** 34 itemsets fréquents et 103 règles avec un lift > 1. Les associations les plus fortes concernent les **produits bio** : un client qui achète des fruits, des légumes et du poisson bio achète aussi de la **viande bio dans 78 % des cas** (lift 3,7).
+**Associations de produits.** 34 itemsets fréquents et 103 règles avec un lift > 1. Les associations les plus fortes concernent les produits bio : un client qui achète des fruits, des légumes et du poisson bio achète aussi de la viande bio dans 78 % des cas (lift 3,7).
 
 ![Lift entre paires](figures/02_lift_paires.png)
 
@@ -30,7 +30,7 @@ Objectif : comprendre **quels produits sont achetés ensemble**, **qui achète q
 | Revenus élevés (> 48 000) | Légumes bio (2,2), poisson bio (2,1), fruits bio (2,1) |
 | Hommes / Femmes | Soda, pâtes / Poulet, haricots, salade (lift ≈ 1,5) |
 
-**Paniers les plus chers (10 %).** Poisson (61 %), salade (61 %), yaourt (58 %) et pommes (54 %) y sont **environ deux fois plus fréquents** que dans l'ensemble des paniers.
+**Paniers les plus chers (10 %).** Poisson (61 %), salade (61 %), yaourt (58 %) et pommes (54 %) y sont environ deux fois plus fréquents que dans l'ensemble des paniers.
 
 **5 segments de clientèle** (silhouette maximale = 0,32 pour k = 5) :
 
@@ -48,7 +48,7 @@ Objectif : comprendre **quels produits sont achetés ensemble**, **qui achète q
 
 **Pistes marketing** : offres groupées sur les produits bio (segment 1), promotions « petit-déjeuner » pour les familles (segment 2), packs pâtes + sauce + soda pour les jeunes (segment 3), fidélisation des seniors qui ont les paniers les plus élevés (segment 5).
 
-## ▶️ Reproduire l'analyse
+## Reproduire l'analyse
 
 ```r
 install.packages(c("arules", "cluster"))
@@ -57,7 +57,7 @@ source("segmentation_clientele.R")   # données attendues dans data/clients.csv
 
 *Les données ont été fournies dans le cadre du cours et ne sont pas publiées ici.* Exécution : quelques secondes.
 
-## 📁 Structure
+## Structure
 
 ```
 ├── segmentation_clientele.R   # script complet
@@ -65,9 +65,8 @@ source("segmentation_clientele.R")   # données attendues dans data/clients.csv
 └── resultats/                 # règles d'association, règles par profil, segments
 ```
 
-## 👤 Auteur
+## Auteur
 
-**Islahoudine Ahamada** — Master Mathématiques appliquées, Université Côte d'Azur
-[LinkedIn](https://www.linkedin.com/in/ahamada-islahoudine-979ab328a/)
+Islahoudine Ahamada, Master Mathématiques appliquées, Université Côte d'Azur · [LinkedIn](https://www.linkedin.com/in/ahamada-islahoudine-979ab328a/)
 
 *Projet d'analyse de données (Gestion de la relation clients), Université Côte d'Azur.*
